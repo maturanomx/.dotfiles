@@ -58,7 +58,7 @@ outer.right      = 6
     alt-minus = 'split vertical'
     alt-shift-backslash = 'split horizontal'
 
-    alt-f = 'fullscreen'
+    alt-z = 'fullscreen'
 
     alt-s = 'layout v_accordion' # 'layout stacking' in i3
     alt-w = 'layout h_accordion' # 'layout tabbed' in i3

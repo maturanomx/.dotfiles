@@ -67,6 +67,27 @@ config.keys = {
 
 	-- Pane close
 	{ mods = "LEADER", key = "q", action = act.CloseCurrentPane({ confirm = false }) },
+
+	-- Pane move (mirrors ctrl+space>H/L in kitty). wezterm has no directional swap,
+	-- so H/L rotate all panes in the tab instead; use LEADER s for a precise swap.
+	{ mods = "LEADER|SHIFT", key = "H", action = act.RotatePanes("CounterClockwise") },
+	{ mods = "LEADER|SHIFT", key = "L", action = act.RotatePanes("Clockwise") },
+
+	-- Pane zoom (mirrors ctrl+space>z in kitty, alt-z in aerospace)
+	{ mods = "LEADER", key = "z", action = act.TogglePaneZoomState },
+
+	-- Pane pick by letter: f focuses, s swaps with the active pane
+	{ mods = "LEADER", key = "f", action = act.PaneSelect },
+	{ mods = "LEADER", key = "s", action = act.PaneSelect({ mode = "SwapWithActive" }) },
+
+	-- Pane to new tab (mirrors ctrl+space>M in kitty; moving into an existing tab is not supported)
+	{
+		mods = "LEADER|SHIFT",
+		key = "M",
+		action = wezterm.action_callback(function(_, pane)
+			pane:move_to_new_tab()
+		end),
+	},
 }
 
 if wezterm.target_triple:find("windows") then
