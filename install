@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# Set up a Mac from these dotfiles; safe to re-run
+# Run as ./install (from a clone or an unzipped download) or fetched from any URL
+set -euo pipefail
+
+REPO="maturanomx/.dotfiles"
+BRANCH="main"
+REPO_URL="https://github.com/${REPO}.git"
+TARBALL_URL="https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz"
+# Where a URL run puts the repo; a local run uses the script's own directory
+DOTFILES="${DOTFILES:-${HOME}/.dotfiles}"
+BREW="/opt/homebrew/bin/brew"
+IDENTITY_FILE="private/git/config"
+
+log() { printf '\n>>> %s\n' "$*"; }
+die() {
+	printf 'install: %s\n' "$*" >&2
+	exit 1
+}
+# Whether prompts can be answered
+has_tty() { (: </dev/tty) 2>/dev/null; }
+
+script_dir() {
+	local src="${BASH_SOURCE[0]:-}"
+	[[ -f "${src}" ]] && cd "$(dirname "${src}")" && pwd
+}
+
+install_brew() {
+	if [[ ! -x "${BREW}" ]]; then
+		log "Installing Homebrew..."
+		sudo -v
+		NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+	fi
+	eval "$("${BREW}" shellenv)"
+}
+
+# Run from a URL: download the repo (no git needed yet), then hand over to its own install script
+bootstrap() {
+	if [[ ! -d "${DOTFILES}" ]]; then
+		log "Downloading dotfiles into ${DOTFILES}..."
+		local tmp
+		tmp="$(mktemp -d)"
+		curl -fsSL "${TARBALL_URL}" | tar -xz --strip-components=1 -C "${tmp}"
+		mkdir -p "${DOTFILES%/*}"
+		mv "${tmp}" "${DOTFILES}"
+	fi
+	[[ -f "${DOTFILES}/Brewfile" && -x "${DOTFILES}/install" ]] || die "${DOTFILES} exists but isn't these dotfiles"
+	exec "${DOTFILES}/install"
+}
+
+# Asked first, so the rest runs unattended; written once git exists (after Homebrew)
+ask_identity() {
+	IDENTITY_NAME=""
+	IDENTITY_EMAIL=""
+	[[ -f "${IDENTITY_FILE}" ]] && return
+	if ! has_tty; then
+		log "Skipping git identity (no terminal); set user.name and user.email in ${DOTFILES}/${IDENTITY_FILE}"
+		return
+	fi
+	log "Configuring git identity..."
+	while [[ -z "${IDENTITY_NAME}" ]]; do read -rp "Name: " IDENTITY_NAME </dev/tty; done
+	while [[ -z "${IDENTITY_EMAIL}" ]]; do read -rp "Email: " IDENTITY_EMAIL </dev/tty; done
+}
+
+save_identity() {
+	[[ -n "${IDENTITY_NAME}" ]] || return 0
+	mkdir -p "${IDENTITY_FILE%/*}"
+	git config --file "${IDENTITY_FILE}" user.name "${IDENTITY_NAME}"
+	git config --file "${IDENTITY_FILE}" user.email "${IDENTITY_EMAIL}"
+}
+
+apply_dotfiles() {
+	log "Linking dotfiles..."
+	mise trust --quiet
+	mise dot apply --yes || die "mise dot apply failed; move the conflicting files it listed aside, then re-run"
+}
+
+# Start an interactive zsh once so ~/.zshrc clones antidote and its plugins now, not on the first terminal
+install_shell_plugins() {
+	log "Installing zsh plugins..."
+	zsh -i -c exit </dev/null
+}
+
+# Turn a download into a checkout of REPO_URL; each step is skipped once done, so a failed run can resume
+ensure_git_repo() {
+	git rev-parse -q --verify HEAD >/dev/null 2>&1 && return
+	log "Connecting ${DOTFILES} to ${REPO_URL}..."
+	[[ -e .git ]] || git init -q -b "${BRANCH}"
+	git remote get-url origin >/dev/null 2>&1 || git remote add origin "${REPO_URL}"
+	git fetch -q origin "${BRANCH}"
+	git reset -q "origin/${BRANCH}"
+	git branch -q --set-upstream-to="origin/${BRANCH}"
+}
+
+install_repo_tools() {
+	log "Installing repo tools (linters, git hooks)..."
+	mise install
+	mise exec -- hk install
+}
+
+main() {
+	[[ "$(uname)" == Darwin ]] || die "macOS only"
+
+	local repo_dir
+	repo_dir="$(script_dir)" || true
+	[[ -n "${repo_dir}" && -f "${repo_dir}/Brewfile" ]] || bootstrap
+	DOTFILES="${repo_dir}"
+	cd "${DOTFILES}"
+	# See .config/mise.toml
+	export MISE_CONFIG_DIR="${DOTFILES}"
+
+	ask_identity
+	install_brew
+	save_identity
+	log "Installing packages..."
+	brew bundle
+	apply_dotfiles
+	install_shell_plugins
+	# Before repo tools: hk installs its hooks into the git repo
+	ensure_git_repo
+	install_repo_tools
+
+	log "Done; open a new terminal"
+}
+
+main

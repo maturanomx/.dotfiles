@@ -4,16 +4,16 @@ setopt NO_GLOBAL_RCS
 export DOTFILES=${${(%):-%x}:A:h:h}
 
 # Set manually rather than eval'ing `brew shellenv`: this file runs on every zsh invocation
-HOMEBREW_PREFIX="/opt/homebrew"
+HOMEBREW_PREFIX=/opt/homebrew
 
 # zsh ties $path to $PATH; -U dedupes it, so nested shells re-prepending don't grow PATH
 typeset -U path
-path=("${HOMEBREW_PREFIX}/bin" $path)
+path=(${HOMEBREW_PREFIX}/bin ${path})
 
 export CLICOLOR=1
 export LESS='--ignore-case --jump-target=4 --LONG-PROMPT --no-init --quit-if-one-screen --RAW-CONTROL-CHARS'
 export MISE_LOG_LEVEL=error
 
-[[ -f "${DOTFILES}/private/zsh/envars" ]] && source "${DOTFILES}/private/zsh/envars"
+[[ -f ${DOTFILES}/private/zsh/envars ]] && source ${DOTFILES}/private/zsh/envars
 
 # vim: ft=zsh
