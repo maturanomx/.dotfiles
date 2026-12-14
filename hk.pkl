@@ -1,0 +1,22 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+steps {
+  ["editorconfig"] = Builtins.editorconfig_checker
+  ["final-newline"] = Builtins.newlines
+  ["markdown-lint"] = Builtins.rumdl
+  ["merge-conflict-markers"] = Builtins.check_merge_conflict
+  ["pkl-format"] = Builtins.pkl_format
+  ["toml-format"] = Builtins.taplo_format
+  ["toml-lint"] = Builtins.taplo
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
+}
+
+hooks {
+  ["commit-msg"] {
+    steps {
+      ["conventional-commit"] = Builtins.check_conventional_commit
+    }
+  }
+}

@@ -1,0 +1,73 @@
+[alias]
+	co = checkout
+	lg = log --graph --pretty=lg --stat
+	st = status
+
+[branch]
+	sort = -committerdate
+
+[column]
+	ui = auto
+
+[commit]
+	verbose = true
+
+[core]
+	autocrlf = false
+	eol = lf
+	excludesFile = {{ mise_config_dir }}/git/ignore
+
+[credential]
+	helper = cache --timeout=3600
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+
+[fetch]
+	all = true
+	prune = true
+	pruneTags = true
+
+[help]
+	autocorrect = prompt
+
+[init]
+	defaultBranch = main
+
+[merge]
+	conflictstyle = zdiff3
+
+[pretty]
+	lg = format:%C(yellow)%h%Creset%Cred%d%Creset %Cgreen(%ai)%Creset %C(bold blue)%an%Creset%n%B
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+	followTags = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+[rerere]
+	enabled = true
+	autoupdate = true
+
+[tag]
+	sort = version:refname
+
+[user]
+	# Never guess name/email; set them in private/git/config
+	useConfigOnly = true
+
+# Private overlay (identity, work overrides); last so it wins, ignored if missing
+# Rendered by mise (template): git resolves relative includes from ~/.gitconfig, not the repo
+[include]
+	path = {{ mise_config_dir }}/private/git/config
+
+# vim: ft=gitconfig

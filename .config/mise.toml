@@ -1,0 +1,10 @@
+[env]
+	# Load ./config.toml as the global config; requires `mise activate`, only inside this repo
+	MISE_CONFIG_DIR = "{{config_root}}"
+
+[tools]
+	editorconfig-checker = "latest"
+	hk = "latest"
+	pkl = "latest"
+	rumdl = "latest"
+	taplo = "latest"
