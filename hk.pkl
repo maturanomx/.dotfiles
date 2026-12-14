@@ -8,6 +8,8 @@ steps {
   ["markdown-lint"] = Builtins.rumdl
   ["merge-conflict-markers"] = Builtins.check_merge_conflict
   ["pkl-format"] = Builtins.pkl_format
+  ["shell-format"] = Builtins.shfmt
+  ["shell-lint"] = Builtins.shellcheck
   ["toml-format"] = Builtins.taplo_format
   ["toml-lint"] = Builtins.taplo
   ["trailing-whitespace"] = Builtins.trailing_whitespace

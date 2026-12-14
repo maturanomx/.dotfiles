@@ -7,4 +7,6 @@
 	hk = "latest"
 	pkl = "latest"
 	rumdl = "latest"
+	shellcheck = "latest"
+	shfmt = "latest"
 	taplo = "latest"

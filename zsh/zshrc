@@ -1,0 +1,93 @@
+# --- Bootstrap ---
+zcache=${XDG_CACHE_HOME:-${HOME}/.cache}/zsh
+[[ -d ${zcache} ]] || mkdir -p ${zcache}
+
+# Self-installs on a fresh machine; update with `antidote update --self`
+antidote_dir=${XDG_DATA_HOME:-${HOME}/.local/share}/antidote
+[[ -e ${antidote_dir} ]] || git clone --depth=1 https://github.com/mattmc3/antidote.git ${antidote_dir}
+
+# --- Options ---
+setopt AUTO_CD AUTO_PUSHD CD_SILENT PUSHD_IGNORE_DUPS PUSHD_SILENT PUSHD_TO_HOME CDABLE_VARS
+setopt EXTENDED_GLOB NO_CASE_GLOB INTERACTIVE_COMMENTS NO_CLOBBER
+setopt LONG_LIST_JOBS NO_BG_NICE NO_CHECK_JOBS NO_HUP
+setopt ALWAYS_TO_END COMPLETE_IN_WORD NO_LIST_BEEP
+
+# No zsh default; macOS sets one in /etc/zshrc, which NO_GLOBAL_RCS skips
+HISTFILE=${HOME}/.zhistory
+HISTSIZE=20000
+SAVEHIST=10000
+setopt HIST_FIND_NO_DUPS HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_VERIFY SHARE_HISTORY
+
+WORDCHARS=${WORDCHARS//[\/=]/}
+
+# --- mise ---
+((${+commands[mise]})) && eval "$(mise activate zsh)"
+
+# --- Plugins (antidote) ---
+ZSH_AUTOSUGGEST_COMPLETION_IGNORE='(git *|mise *|brew *)'
+ZSH_AUTOSUGGEST_HISTORY_IGNORE='(cd *|ls *|pwd|exit|clear)'
+ZSH_AUTOSUGGEST_MANUAL_REBIND=1
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+# Init on source, not on first prompt, so later bindkeys aren't overwritten
+ZVM_INIT_MODE=sourcing
+
+zstyle ':antidote:bundle' file ${DOTFILES}/zsh/plugins.txt
+zstyle ':antidote:static' file ${zcache}/plugins.zsh
+zstyle ':antidote:*' zcompile yes
+source ${antidote_dir}/antidote.zsh && antidote load
+
+# --- Completion ---
+# Completions shipped by brew formulas; prepended so they win over macOS's older copies (e.g. _git)
+fpath=(${HOMEBREW_PREFIX}/share/zsh/site-functions ${fpath})
+autoload -Uz compinit && compinit -d ${zcache}/zcompdump
+
+zstyle ':completion:*' cache-path ${zcache}/zcompcache
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*' list-dirs-first true
+zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}' '+r:|[._-]=* r:|=*' '+l:|=*'
+zstyle ':completion:*' menu select
+zstyle ':completion:*' squeeze-slashes true
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*:descriptions' format '%F{yellow}-- %d --%f'
+zstyle ':completion:*:messages' format '%F{magenta}-- %d --%f'
+zstyle ':completion:*:warnings' format '%F{red}-- no matches found --%f'
+zstyle ':completion:*:functions' ignored-patterns '(_*|pre(cmd|exec)|prompt_*)'
+
+# --- Key bindings (vi insert mode) ---
+for key in '^[[A' '^[OA' '^P'; do bindkey -M viins ${key} history-substring-search-up; done
+for key in '^[[B' '^[OB' '^N'; do bindkey -M viins ${key} history-substring-search-down; done
+
+# `...` expands to `../..` as you type; backspace contracts it
+double-dot-expand() {
+	if [[ ${LBUFFER} == (|*[[:space:]!\"\&\'/\;\<\>|]).. && -z ${RBUFFER} ]]; then
+		LBUFFER+=/..
+	else
+		LBUFFER+=.
+	fi
+}
+double-dot-contract() {
+	[[ ${LBUFFER} == *../.. && -z ${RBUFFER} ]] && LBUFFER=${LBUFFER:0:-2}
+	zle backward-delete-char
+}
+zle -N double-dot-expand
+zle -N double-dot-contract
+bindkey -M viins . double-dot-expand
+bindkey -M viins '^?' double-dot-contract
+# Keep both keys literal inside incremental search (^R)
+bindkey -M isearch . self-insert
+bindkey -M isearch '^?' backward-delete-char
+
+# --- Aliases ---
+alias df="df -h"
+alias du="du -h"
+alias grep="grep --color=auto"
+alias l="ll -A"
+alias ll="ls -lh"
+alias lt="ll -tr"
+alias mi=mise
+
+# --- Syntax highlighting: must be last ---
+export ZSH_PATINA_CONFIG_PATH=${DOTFILES}/zsh/patina.toml
+((${+commands[zsh-patina]})) && eval "$(zsh-patina activate)"
+
+# vim: ft=zsh
