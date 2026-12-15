@@ -69,8 +69,9 @@ if ((${+commands[fzf]})); then
 	eval "$(fzf --zsh)"
 fi
 
-# After compinit, as zoxide requires
+# After compinit, as zoxide and worktrunk's completions require
 ((${+commands[zoxide]})) && eval "$(zoxide init zsh --cmd cd)"
+((${+commands[wt]})) && eval "$(wt config shell init zsh)"
 
 # --- Key bindings (vi insert mode) ---
 for key in '^[[A' '^[OA' '^P'; do bindkey -M viins ${key} history-substring-search-up; done
@@ -97,12 +98,20 @@ bindkey -M isearch . self-insert
 bindkey -M isearch '^?' backward-delete-char
 
 # --- Aliases ---
+# GNU tools (gls, gsed…) under their plain names in interactive shells; scripts and agents keep the macOS ones.
+# Builtins are skipped: an alias would shadow them (kill %1, echo).
+for cmd in ${HOMEBREW_PREFIX}/opt/{coreutils,findutils,gawk,gnu-sed,grep}/libexec/gnubin/*(N:t); do
+	((${+builtins[${cmd}]})) || alias ${cmd}=g${cmd}
+done
+
+# Overrides of the GNU aliases above name the g-prefixed command, since zsh doesn't expand an alias inside itself
 alias cat=bat
-alias df="df -h"
-alias du="du -h"
-alias grep="grep --color=auto"
+alias df="${commands[gdf]:+g}df -h"
+alias du="${commands[gdu]:+g}du -h"
+alias grep="${commands[ggrep]:+g}grep --color=auto"
 alias l="ll -A"
 alias ll="ls -lh"
+alias ls="${commands[gls]:+g}ls --color=auto"
 alias lt="ll -tr"
 alias mi=mise
 

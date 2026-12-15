@@ -75,6 +75,28 @@ apply_dotfiles() {
 	mise dot apply --yes || die "mise dot apply failed; move the conflicting files it listed aside, then re-run"
 }
 
+# config.json also holds docker login credentials, so it's patched rather than linked
+configure_docker() {
+	log "Configuring docker..."
+	local config="${HOME}/.docker/config.json"
+	local plugins="${HOMEBREW_PREFIX}/lib/docker/cli-plugins"
+	local merged
+	mkdir -p "${config%/*}"
+	# Owner-only, as docker creates it: it can hold credentials
+	[[ -s "${config}" ]] || (umask 077 && echo '{}' >"${config}")
+	merged="$(jq --arg dir "${plugins}" \
+		'.cliPluginsExtraDirs = ((.cliPluginsExtraDirs // []) + [$dir] | unique)' "${config}")" ||
+		die "${config} isn't valid JSON; fix or remove it, then re-run"
+	# Rewritten in place to keep the file's permissions
+	printf '%s\n' "${merged}" >"${config}"
+}
+
+# Extensions install on first use instead of being listed here
+configure_az() {
+	log "Configuring az..."
+	az config set extension.use_dynamic_install=yes_without_prompt --only-show-errors
+}
+
 # Start an interactive zsh once so ~/.zshrc clones antidote and its plugins now, not on the first terminal
 install_shell_plugins() {
 	log "Installing zsh plugins..."
@@ -114,6 +136,9 @@ main() {
 	save_identity
 	log "Installing packages..."
 	brew bundle
+	# After brew bundle: they use jq and az
+	configure_docker
+	configure_az
 	apply_dotfiles
 	install_shell_plugins
 	# Before repo tools: hk installs its hooks into the git repo

@@ -8,7 +8,8 @@ HOMEBREW_PREFIX=/opt/homebrew
 
 # zsh ties $path to $PATH; -U dedupes it, so nested shells re-prepending don't grow PATH
 typeset -U path
-path=(${HOMEBREW_PREFIX}/bin ${path})
+# Keg-only (brew doesn't link them into bin): macOS ships its own curl, and libpq would clash with PostgreSQL
+path=(${HOMEBREW_PREFIX}/opt/{curl,libpq}/bin ${HOMEBREW_PREFIX}/bin ${path})
 
 # Tool configs, read in place
 export BAT_CONFIG_PATH=${DOTFILES}/bat/config
