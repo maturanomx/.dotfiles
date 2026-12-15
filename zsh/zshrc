@@ -53,6 +53,17 @@ zstyle ':completion:*:messages' format '%F{magenta}-- %d --%f'
 zstyle ':completion:*:warnings' format '%F{red}-- no matches found --%f'
 zstyle ':completion:*:functions' ignored-patterns '(_*|pre(cmd|exec)|prompt_*)'
 
+# --- CLI tools ---
+# After antidote, so zsh-vi-mode doesn't override fzf's key bindings
+if ((${+commands[fzf]})); then
+	FZF_CTRL_T_OPTS="--preview '[[ -d {} ]] && ls -1F {} || bat --color=always --line-range :500 {}'"
+	FZF_ALT_C_OPTS="--preview 'ls -1F {}'"
+	eval "$(fzf --zsh)"
+fi
+
+# After compinit, as zoxide requires
+((${+commands[zoxide]})) && eval "$(zoxide init zsh --cmd cd)"
+
 # --- Key bindings (vi insert mode) ---
 for key in '^[[A' '^[OA' '^P'; do bindkey -M viins ${key} history-substring-search-up; done
 for key in '^[[B' '^[OB' '^N'; do bindkey -M viins ${key} history-substring-search-down; done
@@ -78,6 +89,7 @@ bindkey -M isearch . self-insert
 bindkey -M isearch '^?' backward-delete-char
 
 # --- Aliases ---
+alias cat=bat
 alias df="df -h"
 alias du="du -h"
 alias grep="grep --color=auto"

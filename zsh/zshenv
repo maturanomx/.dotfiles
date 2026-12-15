@@ -10,8 +10,14 @@ HOMEBREW_PREFIX=/opt/homebrew
 typeset -U path
 path=(${HOMEBREW_PREFIX}/bin ${path})
 
+# Tool configs, read in place
+export BAT_CONFIG_PATH=${DOTFILES}/bat/config
+export FZF_DEFAULT_OPTS_FILE=${DOTFILES}/fzf/config
+export RIPGREP_CONFIG_PATH=${DOTFILES}/ripgrep/config
+
 export CLICOLOR=1
 export LESS='--ignore-case --jump-target=4 --LONG-PROMPT --no-init --quit-if-one-screen --RAW-CONTROL-CHARS'
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MISE_LOG_LEVEL=error
 
 [[ -f ${DOTFILES}/private/zsh/envars ]] && source ${DOTFILES}/private/zsh/envars

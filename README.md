@@ -1,15 +1,19 @@
 # dotfiles
 
 ```text
+<tool>/       config for that tool
 Brewfile      packages; `brew bundle` installs them
 config.toml   global config managed by mise
-git/          git config and global ignore
 install       setup script for a fresh Mac
 private/      untracked overlay: private/git/config, private/zsh/envars
-zsh/          shell config; plugins in plugins.txt
 ```
 
-Naming: `<tool>/<file name the tool itself uses, without the dot>`, e.g. `git/config`, `zsh/zshrc`.
+Each file in `<tool>/` takes the name the tool gives it, without the dot (`git/config`, `zsh/zshrc`),
+or `config` when the tool has no default name (`ripgrep/config`).
+Tools that take their config path from an environment variable read the file in place, via `zsh/zshenv`;
+mise links the rest into `$HOME` (`config.toml`).
+
+Tools that support themes use [Catppuccin](https://catppuccin.com) Mocha.
 
 Fresh macOS (puts the repo in `~/.dotfiles`, override with `DOTFILES`):
 

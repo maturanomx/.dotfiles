@@ -1,5 +1,8 @@
 [alias]
 	co = checkout
+	fixup = "!git log --oneline --no-decorate -n 50 -E --invert-grep --grep='^(fixup|amend|squash)! ' \
+		| fzf --exact --tiebreak=index --preview 'git show --color=always {1}' \
+		| cut -d' ' -f1 | xargs git commit --fixup"
 	lg = log --graph --pretty=lg --stat
 	st = status
 
