@@ -1,5 +1,11 @@
+cache_home=${XDG_CACHE_HOME:-${HOME}/.cache}
+
+# Powerlevel10k instant prompt: keep at the top; anything needing console input goes above it
+p10k_instant=${cache_home}/p10k-instant-prompt-${(%):-%n}.zsh
+[[ -r ${p10k_instant} ]] && source ${p10k_instant}
+
 # --- Bootstrap ---
-zcache=${XDG_CACHE_HOME:-${HOME}/.cache}/zsh
+zcache=${cache_home}/zsh
 [[ -d ${zcache} ]] || mkdir -p ${zcache}
 
 # Self-installs on a fresh machine; update with `antidote update --self`
@@ -34,7 +40,9 @@ ZVM_INIT_MODE=sourcing
 zstyle ':antidote:bundle' file ${DOTFILES}/zsh/plugins.txt
 zstyle ':antidote:static' file ${zcache}/plugins.zsh
 zstyle ':antidote:*' zcompile yes
+
 source ${antidote_dir}/antidote.zsh && antidote load
+source ${DOTFILES}/zsh/p10k.zsh
 
 # --- Completion ---
 # Completions shipped by brew formulas; prepended so they win over macOS's older copies (e.g. _git)

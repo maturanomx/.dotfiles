@@ -3,6 +3,9 @@
 # Vi mode for the line editor
 jeffreytse/zsh-vi-mode
 
+# Prompt; config in zsh/p10k.zsh
+romkatv/powerlevel10k
+
 # Extra completions; fpath only, nothing sourced
 zsh-users/zsh-completions path:src kind:fpath
 
