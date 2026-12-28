@@ -1,0 +1,35 @@
+amends "hk:/Config.pkl"
+
+import "hk:/Builtins.pkl"
+
+// Steps that rewrite files; editorconfig runs after all of them, to check (and fix) their final output
+local formatters = new Mapping<String, Step> {
+  ["final-newline"] = Builtins.newlines
+  ["markdown-lint"] = Builtins.rumdl
+  ["pkl-format"] = Builtins.pkl_format
+  ["toml-format"] = Builtins.taplo_format
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
+}
+
+steps {
+  ...formatters
+  ["editorconfig"] = (Builtins.editorconfig_checker) {
+    depends = formatters.keys.toList()
+  }
+  ["merge-conflict-markers"] = Builtins.check_merge_conflict
+  ["toml-lint"] = Builtins.taplo
+}
+
+hooks {
+  // stash: keeps unstaged changes out of the fixes, and so out of the commit
+  ["pre-commit"] {
+    fix = true
+    stash = "git"
+    steps = module.steps
+  }
+  ["commit-msg"] {
+    steps {
+      ["conventional-commit"] = Builtins.check_conventional_commit
+    }
+  }
+}

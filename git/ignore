@@ -1,0 +1,12 @@
+# OS
+._*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+*~
+.idea/
+[._]*.s[a-w][a-z]
+
+# vim: ft=gitignore

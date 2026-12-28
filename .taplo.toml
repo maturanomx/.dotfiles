@@ -1,0 +1,4 @@
+[formatting]
+	column_width = 120    # Keep in sync with .editorconfig; taplo doesn't read it
+	indent_entries = true
+	indent_string = "\t"

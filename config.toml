@@ -1,0 +1,2 @@
+[dotfiles]
+	"~/.gitconfig" = { source = "git/config", mode = "template" }
