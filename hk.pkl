@@ -7,8 +7,15 @@ local formatters = new Mapping<String, Step> {
   ["final-newline"] = Builtins.newlines
   ["markdown-lint"] = Builtins.rumdl
   ["pkl-format"] = Builtins.pkl_format
+  ["shell-format"] = Builtins.shfmt
   ["toml-format"] = Builtins.taplo_format
   ["trailing-whitespace"] = Builtins.trailing_whitespace
+  // Not zsh/**: p10k configure regenerates p10k.zsh
+  ["zsh-format"] = new Config.Step {
+    glob = List("zsh/zshrc", "zsh/zshenv")
+    check = "shfmt -ln zsh -d {{files}}"
+    fix = "shfmt -ln zsh -w {{files}}"
+  }
 }
 
 steps {
@@ -17,6 +24,7 @@ steps {
     depends = formatters.keys.toList()
   }
   ["merge-conflict-markers"] = Builtins.check_merge_conflict
+  ["shell-lint"] = Builtins.shellcheck
   ["toml-lint"] = Builtins.taplo
 }
 

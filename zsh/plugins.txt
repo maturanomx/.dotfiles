@@ -1,0 +1,13 @@
+# antidote bundles, loaded in order; syntax: https://antidote.sh
+
+# Vi mode for the line editor
+jeffreytse/zsh-vi-mode
+
+# Extra completions; fpath only, nothing sourced
+zsh-users/zsh-completions path:src kind:fpath
+
+# Up/Down: history search by typed prefix
+zsh-users/zsh-history-substring-search
+
+# Inline suggestions from history; Right accepts
+zsh-users/zsh-autosuggestions

@@ -1,2 +1,4 @@
 [dotfiles]
 	"~/.gitconfig" = { source = "git/config", mode = "template" }
+	"~/.zshenv" = { source = "zsh/zshenv" }
+	"~/.zshrc" = { source = "zsh/zshrc" }
