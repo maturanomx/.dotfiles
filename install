@@ -14,6 +14,7 @@ IDENTITY_FILE="private/git/config"
 KEYLAYOUT_NAME="us-altgr-intl"
 KEYLAYOUT_FILE="${HOME}/Library/Keyboard Layouts/${KEYLAYOUT_NAME}.keylayout"
 KEYLAYOUT_CHANGED=""
+SSH_KEY="${HOME}/.ssh/id_ed25519"
 
 log() { printf '\n>>> %s\n' "$*"; }
 die() {
@@ -156,6 +157,23 @@ select_keyboard_layout() {
 	esac
 }
 
+# For SSH to other hosts and git@ remotes; GitHub over HTTPS signs in through gh instead
+create_ssh_key() {
+	[[ -f "${SSH_KEY}" ]] && return
+	log "Creating SSH key..."
+	install -dm 700 "${SSH_KEY%/*}"
+	ssh-keygen -q -t ed25519 -N "" -C "$(hostname -s)" -f "${SSH_KEY}"
+	# On exit, so a later failing step doesn't hide it: the next run won't show it again
+	trap ssh_key_notice EXIT
+}
+
+# gh ssh-key add needs a scope that the default gh auth login doesn't grant
+ssh_key_notice() {
+	log "New SSH key; after gh auth login, add it to GitHub with:"
+	printf '%s\n' "gh auth refresh -s admin:public_key && gh ssh-key add ${SSH_KEY}.pub"
+	cat "${SSH_KEY}.pub"
+}
+
 # Start an interactive zsh once so ~/.zshrc clones antidote and its plugins now, not on the first terminal
 install_shell_plugins() {
 	log "Installing zsh plugins..."
@@ -206,6 +224,7 @@ main() {
 	install_keyboard_layout
 	# After brew bundle: needs jq, and swift from the Command Line Tools that Homebrew installs
 	select_keyboard_layout
+	create_ssh_key
 	install_shell_plugins
 	# Before repo tools: hk installs its hooks into the git repo
 	ensure_git_repo
