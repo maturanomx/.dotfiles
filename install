@@ -11,6 +11,9 @@ TARBALL_URL="https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz"
 DOTFILES="${DOTFILES:-${HOME}/.dotfiles}"
 BREW="/opt/homebrew/bin/brew"
 IDENTITY_FILE="private/git/config"
+KEYLAYOUT_NAME="us-altgr-intl"
+KEYLAYOUT_FILE="${HOME}/Library/Keyboard Layouts/${KEYLAYOUT_NAME}.keylayout"
+KEYLAYOUT_CHANGED=""
 
 log() { printf '\n>>> %s\n' "$*"; }
 die() {
@@ -107,6 +110,52 @@ configure_az() {
 	az config set extension.use_dynamic_install=yes_without_prompt --only-show-errors
 }
 
+# Copied, not linked: macOS doesn't load layouts from symlinks
+install_keyboard_layout() {
+	log "Installing keyboard layout..."
+	local src="keyboard/${KEYLAYOUT_NAME}.keylayout"
+	if ! cmp -s "${src}" "${KEYLAYOUT_FILE}"; then
+		mkdir -p "${KEYLAYOUT_FILE%/*}"
+		cp "${src}" "${KEYLAYOUT_FILE}"
+		KEYLAYOUT_CHANGED=1
+	fi
+}
+
+# Makes the layout the only enabled one; skipped once it is, since compiling the Swift takes a while
+select_keyboard_layout() {
+	# macOS lists a custom layout only under Selected, so done means: selected, and no other layout enabled
+	defaults export com.apple.HIToolbox - | plutil -convert json -o - - |
+		jq -e --arg name "${KEYLAYOUT_NAME}" '
+			def names(list): [list[]? | select(.InputSourceKind == "Keyboard Layout") | ."KeyboardLayout Name"];
+			names(.AppleSelectedInputSources) == [$name] and (names(.AppleEnabledInputSources) - [$name] == [])
+		' >/dev/null && return
+	log "Selecting keyboard layout..."
+	# Exit 3: macOS hasn't loaded the layout yet, which it does at login
+	local status=0
+	KEYLAYOUT_FILE="${KEYLAYOUT_FILE}" KEYLAYOUT_ID="org.unknown.keylayout.${KEYLAYOUT_NAME}" swift - <<-'EOF' || status=$?
+		import Carbon
+		let env = ProcessInfo.processInfo.environment
+		TISRegisterInputSource(URL(fileURLWithPath: env["KEYLAYOUT_FILE"]!) as CFURL)
+		let filter = [kTISPropertyInputSourceType: kTISTypeKeyboardLayout] as CFDictionary
+		let layouts = TISCreateInputSourceList(filter, true).takeRetainedValue() as! [TISInputSource]
+		func prop<T>(_ layout: TISInputSource, _ key: CFString) -> T {
+			Unmanaged<AnyObject>.fromOpaque(TISGetInputSourceProperty(layout, key)).takeUnretainedValue() as! T
+		}
+		guard let target = layouts.first(where: { prop($0, kTISPropertyInputSourceID) == env["KEYLAYOUT_ID"]! })
+		else { exit(3) }
+		TISEnableInputSource(target)
+		TISSelectInputSource(target)
+		for layout in layouts where layout != target && prop(layout, kTISPropertyInputSourceIsEnabled) {
+			TISDisableInputSource(layout)
+		}
+	EOF
+	case "${status}" in
+	0) ;;
+	3) KEYLAYOUT_CHANGED=1 ;;
+	*) die "selecting the keyboard layout failed (exit ${status})" ;;
+	esac
+}
+
 # Start an interactive zsh once so ~/.zshrc clones antidote and its plugins now, not on the first terminal
 install_shell_plugins() {
 	log "Installing zsh plugins..."
@@ -154,12 +203,19 @@ main() {
 	configure_docker
 	configure_az
 	apply_dotfiles
+	install_keyboard_layout
+	# After brew bundle: needs jq, and swift from the Command Line Tools that Homebrew installs
+	select_keyboard_layout
 	install_shell_plugins
 	# Before repo tools: hk installs its hooks into the git repo
 	ensure_git_repo
 	install_repo_tools
 
-	log "Done; open a new terminal"
+	if [[ -n "${KEYLAYOUT_CHANGED}" ]]; then
+		log "Done; log out and back in for the keyboard layout, then re-run ./install if it isn't the only one"
+	else
+		log "Done; open a new terminal"
+	fi
 }
 
 main

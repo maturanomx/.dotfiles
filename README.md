@@ -12,6 +12,9 @@ Each file in `<tool>/` takes the name the tool gives it, without the dot (`git/c
 or `config` when the tool has no default name (`ripgrep/config`).
 Tools that take their config path from an environment variable read the file in place, via `zsh/zshenv`;
 mise links the rest into `$HOME` (`config.toml`).
+The exception is `keyboard/us-altgr-intl.keylayout` (Linux's US AltGr-international, with Option as AltGr):
+macOS doesn't load layouts from symlinks, so `install` copies it to `~/Library/Keyboard Layouts`
+and makes it the only input source.
 
 Tools that support themes use [Catppuccin](https://catppuccin.com) Mocha.
 
