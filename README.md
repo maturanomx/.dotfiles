@@ -23,4 +23,6 @@ bash -c "$(curl -fsSL https://maturano.mx/dotfiles/install)"
 
 Or from a clone or unzipped download: `./install`. Safe to re-run; see the script for its steps.
 
-Afterwards: `mise dot diff` / `mise dot apply`. zsh caches live in `~/.cache/zsh`; delete it to rebuild.
+Afterwards: `gh auth login` and `az login`.
+To sync later changes: `mise dot diff` / `mise dot apply`.
+zsh caches live in `~/.cache/zsh`; if completions or plugins look stale, delete it and open a new terminal.
