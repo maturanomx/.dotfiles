@@ -5,6 +5,11 @@ import "hk:/Builtins.pkl"
 // Steps that rewrite files; editorconfig runs after all of them, to check (and fix) their final output
 local formatters = new Mapping<String, Step> {
   ["final-newline"] = Builtins.newlines
+  ["lua-format"] = new Config.Step {
+    glob = List("**/*.lua")
+    check = "stylua --check {{files}}"
+    fix = "stylua {{files}}"
+  }
   ["markdown-lint"] = Builtins.rumdl
   ["pkl-format"] = Builtins.pkl_format
   ["shell-format"] = Builtins.shfmt

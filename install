@@ -181,6 +181,19 @@ install_shell_plugins() {
 	zsh -i -c true </dev/null
 }
 
+# At the lock's commits, now rather than on the first lvim
+install_editor_plugins() {
+	log "Installing LazyVim plugins..."
+	local lock="lazyvim/lazy-lock.json"
+	local saved cmd
+	saved="$(<"${lock}")"
+	# install leaves some plugins past the lock, hence restore; each rewrites the lock (with spaces), so put it back
+	for cmd in "Lazy! install" "Lazy! restore"; do
+		NVIM_APPNAME=lazyvim nvim --headless "+${cmd}" +qa </dev/null
+		printf '%s\n' "${saved}" >"${lock}"
+	done
+}
+
 # Turn a download into a checkout of REPO_URL; each step is skipped once done, so a failed run can resume
 ensure_git_repo() {
 	# .git first: inside another repo, HEAD would resolve to that one
@@ -226,6 +239,8 @@ main() {
 	select_keyboard_layout
 	create_ssh_key
 	install_shell_plugins
+	# After apply_dotfiles: needs ~/.config/lazyvim
+	install_editor_plugins
 	# Before repo tools: hk installs its hooks into the git repo
 	ensure_git_repo
 	install_repo_tools

@@ -115,6 +115,7 @@ alias l="ll -A"
 alias ll="ls -lh"
 alias ls="${commands[gls]:+g}ls --color=auto"
 alias lt="ll -tr"
+alias lvim="NVIM_APPNAME=lazyvim nvim"
 alias mi=mise
 
 # --- Syntax highlighting: must be last ---

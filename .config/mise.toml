@@ -9,4 +9,5 @@
 	rumdl = "latest"
 	shellcheck = "latest"
 	shfmt = "latest"
+	stylua = "latest"
 	taplo = "latest"

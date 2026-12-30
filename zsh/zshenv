@@ -17,7 +17,8 @@ export BAT_CONFIG_PATH=${DOTFILES}/bat/config
 export FZF_DEFAULT_OPTS_FILE=${DOTFILES}/fzf/config
 export RIPGREP_CONFIG_PATH=${DOTFILES}/ripgrep/config
 
-export EDITOR=vim
+# LazyVim, as the lvim alias runs it; plain nvim stays unconfigured
+export EDITOR="env NVIM_APPNAME=lazyvim nvim"
 export CLICOLOR=1
 export LESS='--ignore-case --jump-target=4 --LONG-PROMPT --no-init --quit-if-one-screen --RAW-CONTROL-CHARS'
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"

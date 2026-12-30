@@ -17,8 +17,10 @@ brew "grep"
 brew "jq"
 brew "libpq"
 brew "mise"
+brew "neovim"
 brew "ripgrep"
 brew "tree"
+brew "tree-sitter-cli" # builds the parsers for LazyVim's nvim-treesitter
 brew "usage" # needed by mise's shell completions
 brew "wget"
 brew "worktrunk"
