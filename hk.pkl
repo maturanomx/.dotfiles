@@ -2,7 +2,6 @@ amends "hk:/Config.pkl"
 
 import "hk:/Builtins.pkl"
 
-// Steps that rewrite files; editorconfig runs after all of them, to check (and fix) their final output
 local formatters = new Mapping<String, Step> {
   ["final-newline"] = Builtins.newlines
   ["lua-format"] = new Config.Step {
@@ -23,17 +22,26 @@ local formatters = new Mapping<String, Step> {
   }
 }
 
-steps {
-  ...formatters
-  ["editorconfig"] = (Builtins.editorconfig_checker) {
+// editorconfig-check waits for the formatters: it checks the files they rewrite
+local formatSteps = (formatters) {
+  ["editorconfig-check"] = (Builtins.editorconfig_checker) {
     depends = formatters.keys.toList()
   }
+}
+
+steps {
+  ...formatSteps
   ["merge-conflict-markers"] = Builtins.check_merge_conflict
   ["shell-lint"] = Builtins.shellcheck
   ["toml-lint"] = Builtins.taplo
 }
 
 hooks {
+  // Neovim runs this on save (lazyvim/init.lua); the checks wait for the commit
+  ["format"] {
+    fix = true
+    steps = formatSteps
+  }
   // stash: keeps unstaged changes out of the fixes, and so out of the commit
   ["pre-commit"] {
     fix = true
