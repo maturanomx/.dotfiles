@@ -26,6 +26,9 @@ bash -c "$(curl -fsSL https://maturano.mx/dotfiles/install)"
 
 Or from a clone or unzipped download: `./install`. Safe to re-run; see the script for its steps.
 
-Afterwards: `gh auth login` and `az login`.
+Agent skills: add a source to `agents/skills.txt` and re-run `./install`.
+
+Afterwards: `gh auth login`, `az login`, `pi auth login <provider>`, and run `claude`, `copilot` and `cursor-agent`
+once to sign in.
 To sync later changes: `mise dot diff` / `mise dot apply`.
 zsh caches live in `~/.cache/zsh`; if completions or plugins look stale, delete it and open a new terminal.

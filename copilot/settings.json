@@ -1,0 +1,9 @@
+{
+	"defaultPermissionMode": "assisted",
+	"footer": {
+		"showUsername": true
+	},
+	"includeCoAuthoredBy": false,
+	"theme": "default",
+	"transparentBackground": true
+}

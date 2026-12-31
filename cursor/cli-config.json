@@ -1,0 +1,16 @@
+{
+	"attribution": {
+		"attributeCommitsToAgent": false,
+		"attributePRsToAgent": false
+	},
+	"display": {
+		"mode": "zen",
+		"showLineNumbers": false,
+		"showStatusIndicators": false,
+		"showStatusLineRunningTime": false,
+		"showThinkingBlocks": false
+	},
+	"editor": {
+		"vimMode": true
+	}
+}

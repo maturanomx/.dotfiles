@@ -3,6 +3,7 @@
 	MISE_CONFIG_DIR = "{{config_root}}"
 
 [tools]
+	biome = "latest"
 	editorconfig-checker = "latest"
 	hk = "latest"
 	pkl = "latest"

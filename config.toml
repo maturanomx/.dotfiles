@@ -1,5 +1,9 @@
 [dotfiles]
+	"~/.claude/settings.json/dotfiles" = { source = "claude/settings.json", merge = true }
 	"~/.config/lazyvim" = { source = "lazyvim" }
+	"~/.copilot/settings.json/dotfiles" = { source = "copilot/settings.json", merge = true, format = "jsonc" }
+	"~/.cursor/cli-config.json/dotfiles" = { source = "cursor/cli-config.json", merge = true }
 	"~/.gitconfig" = { source = "git/config", mode = "template" }
+	"~/.pi/agent/settings.json/dotfiles" = { source = "pi/settings.json", merge = true }
 	"~/.zshenv" = { source = "zsh/zshenv" }
 	"~/.zshrc" = { source = "zsh/zshrc" }

@@ -18,6 +18,7 @@ brew "jq"
 brew "libpq"
 brew "mise"
 brew "neovim"
+brew "pi-coding-agent"
 brew "ripgrep"
 brew "tree"
 brew "tree-sitter-cli" # builds the parsers for LazyVim's nvim-treesitter
@@ -28,4 +29,7 @@ brew "zoxide"
 brew "zsh-patina"
 
 cask "azure-cli"
+cask "claude-code"
+cask "copilot-cli"
+cask "cursor-cli"
 cask "font-symbols-only-nerd-font" # icons for the p10k prompt

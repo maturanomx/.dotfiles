@@ -4,6 +4,9 @@ import "hk:/Builtins.pkl"
 
 local formatters = new Mapping<String, Step> {
   ["final-newline"] = Builtins.newlines
+  ["json-lint-format"] = (Builtins.biome) {
+    glob = List("**/*.json", "**/*.jsonc")
+  }
   ["lua-format"] = new Config.Step {
     glob = List("**/*.lua")
     check = "stylua --check {{files}}"

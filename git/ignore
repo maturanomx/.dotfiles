@@ -9,4 +9,7 @@ desktop.ini
 .idea/
 [._]*.s[a-w][a-z]
 
+# Agents
+**/.claude/settings.local.json
+
 # vim: ft=gitignore

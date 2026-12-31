@@ -1,0 +1,2 @@
+# Skill sources, one per line: a GitHub owner/repo or a URL the `skills` CLI accepts
+mattpocock/skills

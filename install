@@ -212,6 +212,27 @@ install_repo_tools() {
 	mise exec -- hk install
 }
 
+# Re-running updates them; --agent lists the agents in the Brewfile
+install_agent_skills() {
+	log "Installing agent skills..."
+	local source
+	while read -r source; do
+		[[ -z "${source}" || "${source}" == \#* ]] && continue
+		# No stdin: npx would read the rest of agents/skills.txt
+		mise exec node@lts -- npx -y skills add "${source}" --global --skill '*' --yes --no-telemetry \
+			--agent claude-code cursor github-copilot pi </dev/null
+	done <agents/skills.txt
+}
+
+# So `wt list` shows each agent's activity; Cursor has no plugin
+install_agent_plugins() {
+	log "Installing Worktrunk agent plugins..."
+	local agent
+	for agent in claude copilot pi; do
+		wt config plugins "${agent}" install --yes
+	done
+}
+
 main() {
 	[[ "$(uname)" == Darwin ]] || die "macOS only"
 	# BREW and zsh/zshenv assume /opt/homebrew, which Homebrew uses only on Apple Silicon
@@ -244,6 +265,9 @@ main() {
 	# Before repo tools: hk installs its hooks into the git repo
 	ensure_git_repo
 	install_repo_tools
+	# After brew bundle: need the agents, mise and wt
+	install_agent_skills
+	install_agent_plugins
 
 	if [[ -n "${KEYLAYOUT_CHANGED}" ]]; then
 		log "Done; log out and back in for the keyboard layout, then re-run ./install if it isn't the only one"

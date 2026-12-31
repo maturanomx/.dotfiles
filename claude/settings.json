@@ -1,0 +1,10 @@
+{
+	"attribution": { "commit": "", "pr": "" },
+	"editorMode": "vim",
+	"statusLine": {
+		"type": "command",
+		"command": "wt list statusline --format=claude-code"
+	},
+	"theme": "auto",
+	"tui": "fullscreen"
+}
