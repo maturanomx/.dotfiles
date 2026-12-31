@@ -47,8 +47,12 @@ require("lazy").setup({
 						return t[root]
 					end,
 				})
+				-- A function, as vim.fs.root returns the marker's parent: ".config" for ".config/hk.pkl"
+				local function is_hk_root(name, dir)
+					return name == "hk.pkl" or name == ".config" and vim.uv.fs_stat(dir .. "/.config/hk.pkl") ~= nil
+				end
 				local function hk_root(bufnr)
-					local root = vim.fs.root(bufnr, "hk.pkl")
+					local root = vim.fs.root(bufnr, is_hk_root)
 					return root and has_format_hook[root] and root or nil
 				end
 
@@ -92,7 +96,7 @@ require("lazy").setup({
 					end,
 				})
 				-- Runs where .config/mise.toml supplies the tools; nil if ~/.config/lazyvim isn't a link here
-				local dotfiles = vim.fs.root(vim.fn.resolve(vim.fn.stdpath("config")), "hk.pkl")
+				local dotfiles = vim.fs.root(vim.fn.resolve(vim.fn.stdpath("config")), is_hk_root)
 				opts.formatters.hk_dotfiles = vim.tbl_extend("force", hk, {
 					cwd = function()
 						return dotfiles
