@@ -33,3 +33,4 @@ cask "claude-code"
 cask "copilot-cli"
 cask "cursor-cli"
 cask "font-symbols-only-nerd-font" # icons for the p10k prompt
+cask "vicinae"

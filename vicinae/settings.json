@@ -1,0 +1,27 @@
+{
+	"global_shortcuts": {
+		// Vicinae's default, pinned
+		"toggle": "alt+space"
+	},
+	"providers": {
+		"@mattisssa/store.raycast.spotify-player": {
+			"entrypoints": {
+				"addPlayingSongToPlaylist": { "enabled": true },
+				"like": { "enabled": true },
+				"startDJ": { "enabled": true },
+				"volume100": { "enabled": true },
+				"volume25": { "enabled": true },
+				"volume75": { "enabled": true },
+				"volumeDown": { "enabled": true },
+				"volumeUp": { "enabled": true }
+			}
+		}
+	},
+	"telemetry": {
+		"system_info": false
+	},
+	"theme": {
+		"dark": { "name": "catppuccin-mocha" },
+		"light": { "name": "catppuccin-latte" }
+	}
+}

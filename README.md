@@ -16,7 +16,7 @@ The exception is `keyboard/us-altgr-intl.keylayout` (Linux's US AltGr-internatio
 macOS doesn't load layouts from symlinks, so `install` copies it to `~/Library/Keyboard Layouts`
 and makes it the only input source.
 
-Tools that support themes use [Catppuccin](https://catppuccin.com) Mocha.
+Tools that support themes use [Catppuccin](https://catppuccin.com) Mocha, and Latte for a separate light theme.
 
 Fresh macOS (puts the repo in `~/.dotfiles`, override with `DOTFILES`):
 
@@ -30,5 +30,7 @@ Agent skills: add a source to `agents/skills.txt` and re-run `./install`.
 
 Afterwards: `gh auth login`, `az login`, `pi auth login <provider>`, and run `claude`, `copilot` and `cursor-agent`
 once to sign in.
+In Vicinae, install from the [Raycast Store](vicinae://launch/raycast-compat/store):
+GIF Search, Kill Process and Spotify Player; their settings come from `vicinae/settings.json`.
 To sync later changes: `mise dot diff` / `mise dot apply`.
 zsh caches live in `~/.cache/zsh`; if completions or plugins look stale, delete it and open a new terminal.

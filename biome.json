@@ -2,5 +2,11 @@
 	"formatter": {
 		"lineWidth": 120,
 		"useEditorconfig": true
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["vicinae/settings.json"],
+			"json": { "parser": { "allowComments": true } }
+		}
+	]
 }
