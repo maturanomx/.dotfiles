@@ -9,7 +9,7 @@ romkatv/powerlevel10k
 # Extra completions; fpath only, nothing sourced
 zsh-users/zsh-completions path:src kind:fpath
 
-# Up/Down: history search by typed prefix
+# Up/Down: history search by typed text, matched anywhere in the line
 zsh-users/zsh-history-substring-search
 
 # Inline suggestions from history; Right accepts

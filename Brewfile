@@ -32,5 +32,7 @@ cask "azure-cli"
 cask "claude-code"
 cask "copilot-cli"
 cask "cursor-cli"
-cask "font-symbols-only-nerd-font" # icons for the p10k prompt
+cask "font-symbols-only-nerd-font" # p10k prompt icons, which Victor Mono lacks
+cask "font-victor-mono"
+cask "kitty"
 cask "vicinae"

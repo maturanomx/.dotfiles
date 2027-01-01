@@ -16,6 +16,8 @@ The exception is `keyboard/us-altgr-intl.keylayout` (Linux's US AltGr-internatio
 macOS doesn't load layouts from symlinks, so `install` copies it to `~/Library/Keyboard Layouts`
 and makes it the only input source.
 
+Custom keybindings (Vicinae, kitty, zsh, fzf) are listed in [KEYBINDINGS.md](KEYBINDINGS.md).
+
 Tools that support themes use [Catppuccin](https://catppuccin.com) Mocha, and Latte for a separate light theme.
 
 Fresh macOS (puts the repo in `~/.dotfiles`, override with `DOTFILES`):
