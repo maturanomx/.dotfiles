@@ -35,4 +35,5 @@ cask "cursor-cli"
 cask "font-symbols-only-nerd-font" # p10k prompt icons, which Victor Mono lacks
 cask "font-victor-mono"
 cask "kitty"
+cask "omniwm"
 cask "vicinae"

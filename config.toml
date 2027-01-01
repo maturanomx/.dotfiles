@@ -2,6 +2,7 @@
 	"~/.claude/settings.json/dotfiles" = { source = "claude/settings.json", merge = true }
 	"~/.config/kitty" = { source = "kitty" }
 	"~/.config/lazyvim" = { source = "lazyvim" }
+	"~/.config/omniwm" = { source = "omniwm" }
 	"~/.config/vicinae/settings.json/dotfiles" = { source = "vicinae/settings.json", merge = true, format = "jsonc" }
 	"~/.copilot/settings.json/dotfiles" = { source = "copilot/settings.json", merge = true, format = "jsonc" }
 	"~/.cursor/cli-config.json/dotfiles" = { source = "cursor/cli-config.json", merge = true }

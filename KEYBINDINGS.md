@@ -2,6 +2,72 @@
 
 Custom bindings defined in this repo, plus the plugin defaults worth knowing.
 
+## OmniWM
+
+Source: `omniwm/settings.luau` (also edited by OmniWM's Settings window) and `omniwm/init.luau`, for bindings Settings
+can't express. `Opt` is the **left** Option key only; the right one stays free as AltGr for accents.
+
+### Window
+
+| Key                             | Action                                    |
+| ------------------------------- | ----------------------------------------- |
+| `Opt+H` / `J` / `K` / `L`       | Focus the Window left / down / up / right |
+| `Opt+Shift+H` / `J` / `K` / `L` | Move the Window in that direction         |
+| `Opt+Tab`                       | Focus the previously focused Window       |
+| `Opt+Enter`                     | Toggle fullscreen within the Workspace    |
+| `Opt+Shift+R`                   | Raise all floating Windows                |
+
+### Columns (scrolling layout)
+
+| Key                           | Action                                       |
+| ----------------------------- | -------------------------------------------- |
+| `Ctrl+Opt+Shift+H` / `L`      | Move the column left / right                 |
+| `Ctrl+Opt+Home` / `End`       | Move the column to the first / last position |
+| `Opt+Home` / `End`            | Focus the first / last column                |
+| `Ctrl+Opt+1` … `Ctrl+Opt+9`   | Focus column N                               |
+| `Opt+.` / `Opt+,`             | Cycle the column width through its presets   |
+| `Opt+=` / `Opt+-`             | Widen / narrow the column                    |
+| `Opt+Shift+=` / `Opt+Shift+-` | Make the Window taller / shorter             |
+| `Opt+Shift+F`                 | Toggle the column at full width              |
+| `Ctrl+Opt+F`                  | Expand the column into the free width        |
+| `Ctrl+Opt+R`                  | Reset the Window's height                    |
+| `Opt+Shift+B`                 | Balance sizes                                |
+| `Opt+T`                       | Toggle the column as tabs                    |
+
+### Workspace
+
+| Key                                  | Action                                               |
+| ------------------------------------ | ---------------------------------------------------- |
+| `Opt+1` … `Opt+0`                    | Go to Workspace N, on whichever Display shows it now |
+| `Opt+Shift+1` … `Opt+Shift+0`        | Send the Window to Workspace N                       |
+| `Ctrl+Opt+Tab`                       | Go back to the previous Workspace                    |
+| `Ctrl+Opt+Shift+K` / `J`             | Send the Window to the Workspace above / below       |
+| `Ctrl+Opt+Shift+PageUp` / `PageDown` | Send the column to the Workspace above / below       |
+| `Opt+Shift+Space`                    | Toggle the layout: scrolling ↔ tree (dwindle)        |
+
+### Display
+
+| Key                                 | Action                                               |
+| ----------------------------------- | ---------------------------------------------------- |
+| `Opt+Cmd+S`                         | Swap the Workspace with the one on the other Display |
+| `Opt+Cmd+H` / `J` / `K` / `L`       | Move the Workspace to the Display in that direction  |
+| `Opt+Shift+Cmd+H` / `J` / `K` / `L` | Move the Window to the Display in that direction     |
+| `` Ctrl+Cmd+` ``                    | Focus the previously focused Display                 |
+
+Each Workspace has a home Display: 1–6 on the external one, 7–0 on the laptop.
+Moving or swapping a Workspace is temporary: it goes home when OmniWM restarts, when settings are applied again
+(including saving `settings.luau`), or when its Display is unplugged.
+
+### Tools
+
+| Key                             | Action                                |
+| ------------------------------- | ------------------------------------- |
+| `Ctrl+Opt+Space`                | Command palette                       |
+| `Opt+Shift+O`                   | Overview of all Workspaces            |
+| `Ctrl+Opt+M`                    | Open the focused app's menu anywhere  |
+| `` Opt+` ``                     | Toggle the drop-down (Quake) terminal |
+| `Opt+Cmd+Z` / `Opt+Shift+Cmd+Z` | Undo / redo a layout change           |
+
 ## Vicinae
 
 Source: `vicinae/settings.json`.

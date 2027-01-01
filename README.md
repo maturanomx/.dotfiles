@@ -16,7 +16,7 @@ The exception is `keyboard/us-altgr-intl.keylayout` (Linux's US AltGr-internatio
 macOS doesn't load layouts from symlinks, so `install` copies it to `~/Library/Keyboard Layouts`
 and makes it the only input source.
 
-Custom keybindings (Vicinae, kitty, zsh, fzf) are listed in [KEYBINDINGS.md](KEYBINDINGS.md).
+Custom keybindings (OmniWM, Vicinae, kitty, zsh, fzf) are listed in [KEYBINDINGS.md](KEYBINDINGS.md).
 
 Tools that support themes use [Catppuccin](https://catppuccin.com) Mocha, and Latte for a separate light theme.
 
@@ -32,7 +32,15 @@ Agent skills: add a source to `agents/skills.txt` and re-run `./install`.
 
 Afterwards: `gh auth login`, `az login`, `pi auth login <provider>`, and run `claude`, `copilot` and `cursor-agent`
 once to sign in.
+
 In Vicinae, install from the [Raycast Store](vicinae://launch/raycast-compat/store):
 GIF Search, Kill Process and Spotify Player; their settings come from `vicinae/settings.json`.
+
+In OmniWM Settings > Appearance > App & Motion, set System-wide Window Corners to Custom with Corner Radius 4,
+then quit and reopen the open apps.
+
+OmniWM keeps a 32pt top gap on the DELL P2423D, even for a lone Window: it has no notch, so macOS reserves no
+menu bar space there when the menu bar auto-hides.
+
 To sync later changes: `mise dot diff` / `mise dot apply`.
 zsh caches live in `~/.cache/zsh`; if completions or plugins look stale, delete it and open a new terminal.

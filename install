@@ -14,6 +14,7 @@ IDENTITY_FILE="private/git/config"
 KEYLAYOUT_NAME="us-altgr-intl"
 KEYLAYOUT_FILE="${HOME}/Library/Keyboard Layouts/${KEYLAYOUT_NAME}.keylayout"
 KEYLAYOUT_CHANGED=""
+MACOS_CHANGED=""
 SSH_KEY="${HOME}/.ssh/id_ed25519"
 
 log() { printf '\n>>> %s\n' "$*"; }
@@ -157,6 +158,23 @@ select_keyboard_layout() {
 	esac
 }
 
+# OmniWM needs separate Spaces per Display, no Stage Manager and no macOS window tiling
+configure_macos() {
+	log "Configuring macOS for OmniWM..."
+	local domain key value
+	while read -r domain key value; do
+		[[ "$(defaults read "${domain}" "${key}" 2>/dev/null)" == "${value}" ]] && continue
+		defaults write "${domain}" "${key}" -bool "$([[ "${value}" == 1 ]] && echo true || echo false)"
+		MACOS_CHANGED=1
+	done <<-SETTINGS
+		com.apple.spaces spans-displays 0
+		com.apple.WindowManager GloballyEnabled 0
+		com.apple.WindowManager EnableTilingByEdgeDrag 0
+		com.apple.WindowManager EnableTopTilingByEdgeDrag 0
+		com.apple.WindowManager EnableTilingOptionAccelerator 0
+	SETTINGS
+}
+
 # For SSH to other hosts and git@ remotes; GitHub over HTTPS signs in through gh instead
 create_ssh_key() {
 	[[ -f "${SSH_KEY}" ]] && return
@@ -258,6 +276,7 @@ main() {
 	install_keyboard_layout
 	# After brew bundle: needs jq, and swift from the Command Line Tools that Homebrew installs
 	select_keyboard_layout
+	configure_macos
 	create_ssh_key
 	install_shell_plugins
 	# After apply_dotfiles: needs ~/.config/lazyvim
@@ -271,6 +290,8 @@ main() {
 
 	if [[ -n "${KEYLAYOUT_CHANGED}" ]]; then
 		log "Done; log out and back in for the keyboard layout, then re-run ./install if it isn't the only one"
+	elif [[ -n "${MACOS_CHANGED}" ]]; then
+		log "Done; log out and back in for the macOS settings OmniWM needs"
 	else
 		log "Done; open a new terminal"
 	fi

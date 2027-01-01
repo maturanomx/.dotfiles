@@ -23,6 +23,8 @@ export CLICOLOR=1
 export LESS='--ignore-case --jump-target=4 --LONG-PROMPT --no-init --quit-if-one-screen --RAW-CONTROL-CHARS'
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export MISE_LOG_LEVEL=error
+# brew upgrade skips casks that update themselves, and OmniWM's own update check is off
+export HOMEBREW_UPGRADE_GREEDY_CASKS=omniwm
 
 [[ -f ${DOTFILES}/private/zsh/envars ]] && source ${DOTFILES}/private/zsh/envars
 

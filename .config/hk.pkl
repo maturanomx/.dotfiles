@@ -8,7 +8,7 @@ local formatters = new Mapping<String, Step> {
     glob = List("**/*.json", "**/*.jsonc")
   }
   ["lua-format"] = new Config.Step {
-    glob = List("**/*.lua")
+    glob = List("**/*.lua", "**/*.luau")
     check = "stylua --check {{files}}"
     fix = "stylua {{files}}"
   }
