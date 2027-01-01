@@ -1,6 +1,17 @@
-[env]
-	# Load ./config.toml as the global config; requires `mise activate`, only inside this repo
-	MISE_CONFIG_DIR = "{{config_root}}"
+# Sources resolve from .config/, hence ../
+[dotfiles]
+	"~/.claude/settings.json/dotfiles" = { source = "../claude/settings.json", merge = true }
+	"~/.config/kitty" = { source = "../kitty" }
+	"~/.config/lazyvim" = { source = "../lazyvim" }
+	"~/.config/mise/config.toml" = { source = "../mise/config.toml" }
+	"~/.config/omniwm" = { source = "../omniwm" }
+	"~/.config/vicinae/settings.json/dotfiles" = { source = "../vicinae/settings.json", merge = true, format = "jsonc" }
+	"~/.copilot/settings.json/dotfiles" = { source = "../copilot/settings.json", merge = true, format = "jsonc" }
+	"~/.cursor/cli-config.json/dotfiles" = { source = "../cursor/cli-config.json", merge = true }
+	"~/.gitconfig" = { source = "../git/config", mode = "template" }
+	"~/.pi/agent/settings.json/dotfiles" = { source = "../pi/settings.json", merge = true }
+	"~/.zshenv" = { source = "../zsh/zshenv" }
+	"~/.zshrc" = { source = "../zsh/zshrc" }
 
 [tools]
 	biome = "latest"

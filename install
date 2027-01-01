@@ -261,8 +261,8 @@ main() {
 	[[ -n "${repo_dir}" && -f "${repo_dir}/Brewfile" ]] || bootstrap
 	DOTFILES="${repo_dir}"
 	cd "${DOTFILES}"
-	# See .config/mise.toml
-	export MISE_CONFIG_DIR="${DOTFILES}"
+	# git/config is a template that reads it
+	export DOTFILES
 
 	ask_identity
 	install_brew

@@ -1,0 +1,3 @@
+[tools]
+	# Mason installs LazyVim's TypeScript, prettier and ESLint servers through npm
+	node = "lts"

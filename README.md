@@ -3,7 +3,7 @@
 ```text
 <tool>/       config for that tool
 Brewfile      packages; `brew bundle` installs them
-config.toml   global config managed by mise
+.config/      mise.toml: files to deploy and repo tools; hk and rumdl configs
 install       setup script for a fresh Mac
 private/      untracked overlay: private/git/config, private/zsh/envars
 ```
@@ -11,7 +11,8 @@ private/      untracked overlay: private/git/config, private/zsh/envars
 Each file in `<tool>/` takes the name the tool gives it, without the dot (`git/config`, `zsh/zshrc`),
 or `config` when the tool has no default name (`ripgrep/config`).
 Tools that take their config path from an environment variable read the file in place, via `zsh/zshenv`;
-mise links the rest into `$HOME` (`config.toml`).
+mise puts the rest in `$HOME` (`.config/mise.toml`): it links whole files and folders, merges only the repo's keys
+into app settings files, and renders `git/config` as a template.
 The exception is `keyboard/us-altgr-intl.keylayout` (Linux's US AltGr-international, with Option as AltGr):
 macOS doesn't load layouts from symlinks, so `install` copies it to `~/Library/Keyboard Layouts`
 and makes it the only input source.
